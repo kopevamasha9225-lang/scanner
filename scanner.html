@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Сканер штрихкода</title>
+</head>
+<body>
+
+<h3>Наведи камеру на штрихкод</h3>
+
+<div id="reader" style="width:300px;"></div>
+
+<script src="https://unpkg.com/@zxing/library@latest"></script>
+
+<script>
+const codeReader = new ZXing.BrowserMultiFormatReader();
+
+codeReader.decodeFromVideoDevice(null, 'reader', (result, err) => {
+    if (result) {
+        alert("Код: " + result.text);
+        codeReader.reset();
+    }
+});
+</script>
+
+</body>
+</html>
